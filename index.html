@@ -1,11 +1,6 @@
 (() => {
   document.body.innerHTML = "";
 
-  const faLink = document.createElement("link");
-  faLink.rel = "stylesheet";
-  faLink.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css";
-  document.head.appendChild(faLink);
-
   const style = document.createElement("style");
   style.textContent = `
     * { box-sizing: border-box; font-family: "Poppins", system-ui, sans-serif; }
@@ -31,13 +26,9 @@
       width: 170px; height: 150px; display: flex; align-items: center; justify-content: center;
       filter: drop-shadow(0 0 18px rgba(255, 200, 160, 0.28));
     }
-    .hand i {
-      font-size: 115px;
-      color: #f4c29f;
-      transition: transform 0.2s ease;
-    }
-    .hand.player i { transform: rotate(90deg); }
-    .hand.computer i { transform: rotate(-90deg) scaleY(-1); }
+    .hand svg { width: 155px; height: 140px; fill: #f4c29f; transition: transform 0.2s ease; }
+    .hand.player svg { transform: scaleX(1); }
+    .hand.computer svg { transform: scaleX(-1); }
     .shakeComputer { animation: shakeComputer 0.8s linear; }
     .shakePlayer { animation: shakePlayer 0.8s linear; }
     @keyframes shakePlayer {
@@ -62,7 +53,7 @@
       display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
     .options button:hover { background: #fff; color: #1d1f24; }
-    .options button i { font-size: 38px; color: currentColor; }
+    .options button svg { width: 46px; height: 42px; fill: currentColor; }
     .result-box { display: none; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
     .result-box.show { display: flex; }
     .result-text { font-size: 26px; font-weight: 700; }
@@ -74,18 +65,18 @@
   `;
   document.head.appendChild(style);
 
-  const handIcons = {
-    rock: `<i class="fa-solid fa-hand-back-fist"></i>`,
-    paper: `<i class="fa-solid fa-hand"></i>`,
-    scissors: `<i class="fa-solid fa-hand-scissors"></i>`
+  const svgIcons = {
+    rock: `<svg viewBox="0 0 24 24"><path d="M19 11h-1V9.5a1.5 1.5 0 0 0-3 0V11h-1V8.5a1.5 1.5 0 0 0-3 0V11h-1V9a1.5 1.5 0 0 0-3 0v2.5A1.5 1.5 0 0 0 5.5 13H5v3a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5v-3a2 2 0 0 0 0-2z"/></svg>`,
+    paper: `<svg viewBox="0 0 24 24"><path d="M18.5 6a1.5 1.5 0 0 0-1.5 1.5V12h-1V4.5a1.5 1.5 0 0 0-3 0V12h-1V3.5a1.5 1.5 0 0 0-3 0V12H8V5.5a1.5 1.5 0 0 0-3 0V15a6 6 0 0 0 6 6h2.5a6 6 0 0 0 6-6V7.5A1.5 1.5 0 0 0 18.5 6z"/></svg>`,
+    scissors: `<svg viewBox="0 0 24 24"><path d="M20.6 7.4a1.5 1.5 0 0 0-2-.6L12 10.2 4.6 7.5a1.5 1.5 0 1 0-1 2.8L10 12.6l-6.4 2.3a1.5 1.5 0 1 0 1 2.8L12 15l6.6 3.4a1.5 1.5 0 0 0 1.4-2.6L14.6 13l5.4-3.6a1.5 1.5 0 0 0 .6-2z"/></svg>`
   };
 
   document.body.innerHTML = `
     <div class="top-bar"><span>Player</span><span class="vs">v/s</span><span>Computer</span></div>
     <div class="stage">
       <div class="hands-wrap" id="handsArea">
-        <div class="hand player" id="playerHand">${handIcons.rock}</div>
-        <div class="hand computer" id="computerHand">${handIcons.rock}</div>
+        <div class="hand player" id="playerHand">${svgIcons.rock}</div>
+        <div class="hand computer" id="computerHand">${svgIcons.rock}</div>
       </div>
       <div class="result-box" id="resultBox">
         <div class="result-text" id="resultText"></div>
@@ -94,9 +85,9 @@
       <div id="selectArea">
         <div class="title-select">Choose your move</div>
         <div class="options">
-          <button data-choice="rock">${handIcons.rock}<span>Rock</span></button>
-          <button data-choice="paper">${handIcons.paper}<span>Paper</span></button>
-          <button data-choice="scissors">${handIcons.scissors}<span>Scissors</span></button>
+          <button data-choice="rock">${svgIcons.rock}<span>Rock</span></button>
+          <button data-choice="paper">${svgIcons.paper}<span>Paper</span></button>
+          <button data-choice="scissors">${svgIcons.scissors}<span>Scissors</span></button>
         </div>
       </div>
     </div>
@@ -173,8 +164,8 @@
       selectArea.style.display = "none";
       resultBox.classList.remove("show");
       handsArea.classList.add("show");
-      playerHand.innerHTML = handIcons.rock;
-      computerHand.innerHTML = handIcons.rock;
+      playerHand.innerHTML = svgIcons.rock;
+      computerHand.innerHTML = svgIcons.rock;
 
       playerHand.classList.remove("shakePlayer");
       computerHand.classList.remove("shakeComputer");
@@ -183,8 +174,8 @@
       computerHand.classList.add("shakeComputer");
 
       setTimeout(() => {
-        playerHand.innerHTML = handIcons[playerChoice];
-        computerHand.innerHTML = handIcons[computerChoice];
+        playerHand.innerHTML = svgIcons[playerChoice];
+        computerHand.innerHTML = svgIcons[computerChoice];
         const outcome = getOutcome(playerChoice, computerChoice);
 
         if (outcome === "win") {
