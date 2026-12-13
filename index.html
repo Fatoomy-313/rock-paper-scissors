@@ -77,15 +77,17 @@
       width: 155px;
       height: 140px;
       fill: #f4c29f;
+      transition: transform 0.2s ease;
     }
 
-    /* اليد اليسرى تتجه لليمين واليد اليمنى تتجه لليسار (للداخل باتجاه بعض) */
+    /* يد اللاعب على اليسار تتجه لليمين (للداخل) */
     .hand.player svg {
-      transform: scaleX(-1);
+      transform: scaleX(-1) rotate(15deg);
     }
 
+    /* يد الكمبيوتر على اليمين تتجه لليسار (للداخل) */
     .hand.computer svg {
-      transform: scaleX(1);
+      transform: scaleX(1) rotate(15deg);
     }
 
     .shakePlayer {
@@ -357,13 +359,5 @@
       handsWrap.classList.remove("show");
       resultTextEl.textContent = "";
       playAgainBtn.classList.remove("show");
-      selectArea.classList.remove("hide");
-    });
-
-    soundBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
-    });
-  </script>
-</body>
-</html>
+      selectArea.classList.
+        
