@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ترميز الأحرف لدعم النصوص والرموز بشكل صحيح -->
   <meta charset="UTF-8" />
-  <!-- ضبط العرض والتجاوب على مختلف الأجهزة والشاشات -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rock Paper Scissors</title>
-
-  <!-- استدعاء خط Poppins من Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -15,15 +11,10 @@
 <body>
   <script>
     (() => {
-      // تفريغ محتوى body للبدء ببناء واجهة اللعبة ديناميكياً
       document.body.innerHTML = "";
 
-      // =======================================================================
-      // 1) إنشاء وتطبيق تنسيقات CSS الخاصة بالواجهة والحركات
-      // =======================================================================
       const style = document.createElement("style");
       style.textContent = `
-        /* الضبط العام للقياسات والخط ومنع التحديد العشوائي للنص */
         * { box-sizing: border-box; font-family: "Poppins", system-ui, sans-serif; }
         body {
           margin: 0;
@@ -37,8 +28,6 @@
           padding: 28px 16px 22px;
           user-select: none;
         }
-
-        /* شريط العناوين العلوي (Player v/s Computer) */
         .top-bar {
           width: 100%;
           max-width: 760px;
@@ -49,8 +38,6 @@
           font-weight: 700;
         }
         .vs { font-size: 16px; opacity: 0.7; }
-
-        /* المساحة الوسطى التي تعرض المواجهة أو النتيجة أو خيارات اللعب */
         .stage {
           width: 100%;
           max-width: 760px;
@@ -61,8 +48,6 @@
           justify-content: center;
           gap: 18px;
         }
-
-        /* حاوية اليدين وقت المواجهة وتظهر عند إضافة الكلاس .show */
         .hands-wrap {
           width: 100%;
           display: none;
@@ -71,7 +56,6 @@
           gap: 24px;
         }
         .hands-wrap.show { display: flex; }
-
         .hand {
           width: 170px;
           height: 150px;
@@ -80,38 +64,28 @@
           justify-content: center;
           filter: drop-shadow(0 0 18px rgba(255, 200, 160, 0.28));
         }
-
-        /* حجم ولون رسومات SVG للأيدي في ساحة المواجهة */
         .hand svg {
           width: 155px;
           height: 140px;
           fill: #f4c29f;
           transition: transform 0.2s ease;
         }
-
-        /* توجيه الأيدي للداخل باتجاه الوسط أثناء المواجهة */
         .hand.player svg { transform: scaleX(1); }
         .hand.computer svg { transform: scaleX(-1); }
-
-        /* كلاسات وحركات اهتزاز اليدين قبل إعلان النتيجة */
         .shakeComputer { animation: shakeComputer 0.8s linear; }
         .shakePlayer { animation: shakePlayer 0.8s linear; }
-
         @keyframes shakePlayer {
           0%, 100% { transform: translateY(0) rotate(0deg); }
           25% { transform: translateY(-22px) rotate(-8deg); }
           50% { transform: translateY(14px) rotate(6deg); }
           75% { transform: translateY(-14px) rotate(-4deg); }
         }
-
         @keyframes shakeComputer {
           0%, 100% { transform: translateY(0) rotate(0deg); }
           25% { transform: translateY(-22px) rotate(8deg); }
           50% { transform: translateY(14px) rotate(-6deg); }
           75% { transform: translateY(-14px) rotate(4deg); }
         }
-
-        /* عنوان وأزرار اختيار الحركة (Rock / Paper / Scissors) */
         .title-select {
           font-size: 26px;
           font-weight: 600;
@@ -144,8 +118,6 @@
         }
         .options button:hover { background: #fff; color: #1d1f24; }
         .options button svg { width: 46px; height: 42px; fill: currentColor; }
-
-        /* صندوق النتيجة وزر إعادة اللعب */
         .result-box {
           display: none;
           flex-direction: column;
@@ -165,8 +137,6 @@
           font-weight: 600;
           cursor: pointer;
         }
-
-        /* عداد النقاط المستمر في أسفل الصفحة */
         .points {
           margin: 2em 0 0;
           text-align: center;
@@ -176,18 +146,12 @@
       `;
       document.head.appendChild(style);
 
-      // =====================================================================
-      // 2) أيقونات SVG للحالات الثلاث (Rock, Paper, Scissors)
-      // =====================================================================
       const svgIcons = {
         rock: `<svg viewBox="0 0 24 24"><path d="M19 11h-1V9.5a1.5 1.5 0 0 0-3 0V11h-1V8.5a1.5 1.5 0 0 0-3 0V11h-1V9a1.5 1.5 0 0 0-3 0v2.5A1.5 1.5 0 0 0 5.5 13H5v3a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5v-3a2 2 0 0 0 0-2z"/></svg>`,
         paper: `<svg viewBox="0 0 24 24"><path d="M18.5 6a1.5 1.5 0 0 0-1.5 1.5V12h-1V4.5a1.5 1.5 0 0 0-3 0V12h-1V3.5a1.5 1.5 0 0 0-3 0V12H8V5.5a1.5 1.5 0 0 0-3 0V15a6 6 0 0 0 6 6h2.5a6 6 0 0 0 6-6V7.5A1.5 1.5 0 0 0 18.5 6z"/></svg>`,
-        scissors: `<svg viewBox="0 0 24 24"><path d="M20.6 7.4a1.5 1.5 0 0 0-2-.6L12 10.2 4.6 7.5a1.5 1.5 0 1 0-1 2.8L10 12.6l-6.4 2.3a1.5 1.5 0 1 0 1 2.8L12 15l6.6 3.4a1.5 1.5 0 0 0 1.4-2.6L14.6 13l5.4-3.6a1.5 1.5 0 0 0 .6-2z"/></svg>`
+        scissors: `<svg viewBox="0 0 24 24"><path d="M5 10.5a2 2 0 0 1 2-2h4.2l7.8-2.8a1.4 1.4 0 0 1 .9 2.6L14 11l7.1 2.2a1.4 1.4 0 1 1-.8 2.7L12 13.4l-2.4 2.8a2.2 2.2 0 1 1-3.3-2.9l1.2-1.3H7a2 2 0 0 1-2-1.5z"/></svg>`
       };
 
-      // =====================================================================
-      // 3) بناء عناصر واجهة اللعبة داخل body
-      // =====================================================================
       document.body.innerHTML = `
         <div class="top-bar"><span>Player</span><span class="vs">v/s</span><span>Computer</span></div>
         <div class="stage">
@@ -211,12 +175,8 @@
         <div class="points" id="points">Won: 0 | Lost: 0 | Drawn: 0</div>
       `;
 
-      // =====================================================================
-      // 4) نظام المؤثرات الصوتية عبر Web Audio API
-      // =====================================================================
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-      // دالة عامة لتوليد نغمة بتردد ومدة ونوع موجة وتأخير محدد
       function playTone(freq, duration, type = "sine", delay = 0) {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -233,35 +193,28 @@
         osc.stop(audioCtx.currentTime + delay + duration);
       }
 
-      // صوت الاهتزاز أثناء حركة اليدين قبل النتيجة
       function playShakeSound() {
         playTone(220, 0.08, "triangle", 0);
         playTone(260, 0.08, "triangle", 0.2);
         playTone(300, 0.08, "triangle", 0.4);
       }
 
-      // صوت الفوز
       function playWinSound() {
         playTone(523.25, 0.14, "sine", 0);
         playTone(659.25, 0.14, "sine", 0.12);
         playTone(783.99, 0.25, "sine", 0.24);
       }
 
-      // صوت الخسارة
       function playLoseSound() {
         playTone(320, 0.18, "sawtooth", 0);
         playTone(220, 0.28, "sawtooth", 0.16);
       }
 
-      // صوت التعادل
       function playDrawSound() {
         playTone(400, 0.12, "triangle", 0);
         playTone(400, 0.12, "triangle", 0.15);
       }
 
-      // =====================================================================
-      // 5) حالة اللعبة، مراجع العناصر، ومنطق الفوز والعداد
-      // =====================================================================
       let won = 0, lost = 0, drawn = 0, isPlaying = false;
       const choices = ["rock", "paper", "scissors"];
       const handsArea = document.getElementById("handsArea");
@@ -272,7 +225,6 @@
       const resultText = document.getElementById("resultText");
       const pointsEl = document.getElementById("points");
 
-      // تحديد نتيجة الجولة بناءً على اختيار اللاعب (p) والكمبيوتر (c)
       function getOutcome(p, c) {
         if (p === c) return "draw";
         if (
@@ -285,35 +237,29 @@
         return "lose";
       }
 
-      // ربط أزرار الاختيار لتشغيل الجولة والاهتزاز والصوت وتحديث العداد
       document.querySelectorAll(".options button").forEach((btn) => {
         btn.addEventListener("click", () => {
-          // منع بدء جولة جديدة قبل اكتمال الجولة الحالية
           if (isPlaying) return;
           isPlaying = true;
 
-          // استئناف سياق الصوت إذا كان معلقاً من المتصفح وتشغيل صوت الاهتزاز
           if (audioCtx.state === "suspended") audioCtx.resume();
           playShakeSound();
 
           const playerChoice = btn.dataset.choice;
           const computerChoice = choices[Math.floor(Math.random() * choices.length)];
 
-          // إخفاء شاشة الاختيار وإظهار منطقة الأيدي وتجهيز وضع البداية
           selectArea.style.display = "none";
           resultBox.classList.remove("show");
           handsArea.classList.add("show");
           playerHand.innerHTML = svgIcons.rock;
           computerHand.innerHTML = svgIcons.rock;
 
-          // إعادة تشغيل أنيميشن الاهتزاز لكلا اليدين
           playerHand.classList.remove("shakePlayer");
           computerHand.classList.remove("shakeComputer");
           void playerHand.offsetWidth;
           playerHand.classList.add("shakePlayer");
           computerHand.classList.add("shakeComputer");
 
-          // إظهار النتيجة النهائية بعد انتهاء مدة الاهتزاز (820ms)
           setTimeout(() => {
             playerHand.innerHTML = svgIcons[playerChoice];
             computerHand.innerHTML = svgIcons[computerChoice];
@@ -340,7 +286,6 @@
         });
       });
 
-      // زر إعادة اللعب للعودة إلى شاشة اختيار الحركة
       document.getElementById("playAgain").addEventListener("click", () => {
         resultBox.classList.remove("show");
         handsArea.classList.remove("show");
