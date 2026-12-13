@@ -124,5 +124,213 @@
           line-height: 1;
         }
         .result-box {
-          display:
-          
+          display: none;
+          flex-direction: column;
+          align-items: center;
+          gap: 12px;
+          text-align: center;
+        }
+        .result-box.show { display: flex; }
+        .result-text { font-size: 26px; font-weight: 700; }
+        .play-again {
+          background: #fff;
+          color: #1d1f24;
+          border: none;
+          border-radius: 7px;
+          padding: 10px 24px;
+          font-size: 15px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .points {
+          margin: 2em 0 0;
+          text-align: center;
+          font-size: 20px;
+          font-weight: 600;
+        }
+      `;
+      document.head.appendChild(style);
+
+      const handEmojis = {
+        rock: "✊",
+        paper: "✋",
+        scissors: "✌️"
+      };
+
+      function renderHand(choice) {
+        return `<span class="emoji-icon">${handEmojis[choice]}</span>`;
+      }
+
+      document.body.innerHTML = `
+        <div class="top-bar"><span>Player</span><span class="vs">v/s</span><span>Computer</span></div>
+        <div class="stage">
+          <div class="hands-wrap" id="handsArea">
+            <div class="hand player" id="playerHand">${renderHand("rock")}</div>
+            <div class="hand computer" id="computerHand">${renderHand("rock")}</div>
+          </div>
+          <div class="result-box" id="resultBox">
+            <div class="result-text" id="resultText"></div>
+            <button class="play-again" id="playAgain">Play Again</button>
+          </div>
+          <div id="selectArea">
+            <div class="title-select">Select your Weapon</div>
+            <div class="options">
+              <button data-choice="rock"><span class="btn-emoji">✊</span><span>Rock</span></button>
+              <button data-choice="paper"><span class="btn-emoji">✋</span><span>Paper</span></button>
+              <button data-choice="scissors"><span class="btn-emoji">✌️</span><span>Scissors</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="points" id="points">Won: 0 | Lost: 0 | Drawn: 0</div>
+      `;
+
+      let audioCtx = null;
+
+      function getAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = "sine", delay = 0) {
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration);
+        } catch (err) {
+          // تجاهل أخطاء الصوت حتى لا تتوقف اللعبة
+        }
+      }
+
+      function playShakeSound() {
+        playTone(220, 0.08, "triangle", 0);
+        playTone(260, 0.08, "triangle", 0.2);
+        playTone(300, 0.08, "triangle", 0.4);
+      }
+
+      function playWinSound() {
+        playTone(523.25, 0.14, "sine", 0);
+        playTone(659.25, 0.14, "sine", 0.12);
+        playTone(783.99, 0.25, "sine", 0.24);
+      }
+
+      function playLoseSound() {
+        playTone(320, 0.18, "sawtooth", 0);
+        playTone(220, 0.28, "sawtooth", 0.16);
+      }
+
+      function playDrawSound() {
+        playTone(400, 0.12, "triangle", 0);
+        playTone(400, 0.12, "triangle", 0.15);
+      }
+
+      let won = 0;
+      let lost = 0;
+      let drawn = 0;
+      let isPlaying = false;
+
+      const choices = ["rock", "paper", "scissors"];
+      const handsArea = document.getElementById("handsArea");
+      const playerHand = document.getElementById("playerHand");
+      const computerHand = document.getElementById("computerHand");
+      const selectArea = document.getElementById("selectArea");
+      const resultBox = document.getElementById("resultBox");
+      const resultText = document.getElementById("resultText");
+      const pointsEl = document.getElementById("points");
+      const playAgainBtn = document.getElementById("playAgain");
+
+      function getOutcome(p, c) {
+        if (p === c) return "draw";
+        if (
+          (p === "rock" && c === "scissors") ||
+          (p === "paper" && c === "rock") ||
+          (p === "scissors" && c === "paper")
+        ) {
+          return "win";
+        }
+        return "lose";
+      }
+
+      document.querySelectorAll(".options button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (isPlaying) return;
+          isPlaying = true;
+
+          playShakeSound();
+
+          const playerChoice = btn.dataset.choice;
+          const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+          selectArea.style.display = "none";
+          resultBox.classList.remove("show");
+          handsArea.classList.add("show");
+          playerHand.innerHTML = renderHand("rock");
+          computerHand.innerHTML = renderHand("rock");
+
+          playerHand.classList.remove("shakePlayer");
+          computerHand.classList.remove("shakeComputer");
+          void playerHand.offsetWidth;
+          playerHand.classList.add("shakePlayer");
+          computerHand.classList.add("shakeComputer");
+
+          setTimeout(() => {
+            playerHand.innerHTML = renderHand(playerChoice);
+            computerHand.innerHTML = renderHand(computerChoice);
+            const outcome = getOutcome(playerChoice, computerChoice);
+
+            if (outcome === "win") {
+              won++;
+              resultText.textContent = "Congrats, You Won!";
+              playWinSound();
+            } else if (outcome === "lose") {
+              lost++;
+              resultText.textContent = "You Lost!";
+              playLoseSound();
+            } else {
+              drawn++;
+              resultText.textContent = "Oops! It's a Draw";
+              playDrawSound();
+            }
+
+            pointsEl.textContent = `Won: ${won} | Lost: ${lost} | Drawn: ${drawn}`;
+            resultBox.classList.add("show");
+            isPlaying = false;
+          }, 820);
+        });
+      });
+
+      if (playAgainBtn) {
+        playAgainBtn.addEventListener("click", () => {
+          resultBox.classList.remove("show");
+          handsArea.classList.remove("show");
+          selectArea.style.display = "block";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
