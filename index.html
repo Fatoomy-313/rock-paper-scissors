@@ -82,12 +82,21 @@
 
     /* يد اللاعب على اليسار تتجه لليمين (للداخل) */
     .hand.player svg {
-      transform: scaleX(-1) rotate(15deg);
+      transform: scaleX(-1);
     }
 
     /* يد الكمبيوتر على اليمين تتجه لليسار (للداخل) */
     .hand.computer svg {
-      transform: scaleX(1) rotate(15deg);
+      transform: scaleX(1);
+    }
+
+    /* المقص تحديداً يتجه للداخل باتجاه الوسط */
+    .hand.player svg.scissors-icon {
+      transform: scaleX(1) rotate(165deg);
+    }
+
+    .hand.computer svg.scissors-icon {
+      transform: scaleX(-1) rotate(165deg);
     }
 
     .shakePlayer {
@@ -227,22 +236,25 @@
     <div class="select-area" id="selectArea">
       <div class="title-select">Choose your move</div>
       <div class="options">
+        <!-- حجرة: يد مسكرة (قبضة) -->
         <button data-choice="rock">
           <svg viewBox="0 0 24 24">
-            <path d="M18 10V6a2 2 0 0 0-4 0v4h-1V5a2 2 0 0 0-4 0v5H8V7a2 2 0 0 0-4 0v8a7 7 0 0 0 7 7h3a7 7 0 0 0 7-7v-3a2 2 0 0 0-3-2z"/>
+            <path d="M6 10h2V8h2v2h2V8h2v2h2V8h2v6a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-2a2 2 0 0 1 2-2zm1-3a1.5 1.5 0 0 1 3 0v1H7V7zm3.5-1a1.5 1.5 0 0 1 3 0v2h-3V6zm3.5 1a1.5 1.5 0 0 1 3 0v1h-3V7z"/>
           </svg>
           Rock
         </button>
 
+        <!-- ورقة: يد مفتوحة -->
         <button data-choice="paper">
           <svg viewBox="0 0 24 24">
-            <path d="M19 10V6a2 2 0 0 0-4 0v4h-1V4a2 2 0 0 0-4 0v6H9V5a2 2 0 0 0-4 0v10a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-3a2 2 0 0 0-2-2z"/>
+            <path d="M8.5 3A1.5 1.5 0 0 1 10 4.5V11h1V3.5a1.5 1.5 0 0 1 3 0V11h1V4.5a1.5 1.5 0 0 1 3 0V12h1V7.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7v-4.5a1.5 1.5 0 0 1 3 0V12h1V4.5A1.5 1.5 0 0 1 8.5 3z"/>
           </svg>
           Paper
         </button>
 
+        <!-- مقص: يد بإصبعين مفتوحين -->
         <button data-choice="scissors">
-          <svg viewBox="0 0 24 24">
+          <svg class="scissors-icon" viewBox="0 0 24 24">
             <path d="M4.2 10.6c-.8.4-1.2 1.3-.9 2.2.3.8 1.2 1.3 2 1l5.2-1.7-3.6 5.8c-.5.8-.2 1.8.6 2.3.8.5 1.8.2 2.3-.6l4.9-7.8 7.1-2.3c.9-.3 1.3-1.2 1-2-.3-.9-1.2-1.3-2-1l-7.7 2.5-7.9-2.8c-.8-.3-1.8.1-2.1 1-.3.8.1 1.7 1 2l5.6 2-3.3 1.6z"/>
           </svg>
           Scissors
@@ -258,9 +270,9 @@
 
   <script>
     const icons = {
-      rock: `<svg viewBox="0 0 24 24"><path d="M18 10V6a2 2 0 0 0-4 0v4h-1V5a2 2 0 0 0-4 0v5H8V7a2 2 0 0 0-4 0v8a7 7 0 0 0 7 7h3a7 7 0 0 0 7-7v-3a2 2 0 0 0-3-2z"/></svg>`,
-      paper: `<svg viewBox="0 0 24 24"><path d="M19 10V6a2 2 0 0 0-4 0v4h-1V4a2 2 0 0 0-4 0v6H9V5a2 2 0 0 0-4 0v10a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-3a2 2 0 0 0-2-2z"/></svg>`,
-      scissors: `<svg viewBox="0 0 24 24"><path d="M4.2 10.6c-.8.4-1.2 1.3-.9 2.2.3.8 1.2 1.3 2 1l5.2-1.7-3.6 5.8c-.5.8-.2 1.8.6 2.3.8.5 1.8.2 2.3-.6l4.9-7.8 7.1-2.3c.9-.3 1.3-1.2 1-2-.3-.9-1.2-1.3-2-1l-7.7 2.5-7.9-2.8c-.8-.3-1.8.1-2.1 1-.3.8.1 1.7 1 2l5.6 2-3.3 1.6z"/></svg>`
+      rock: `<svg viewBox="0 0 24 24"><path d="M6 10h2V8h2v2h2V8h2v2h2V8h2v6a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-2a2 2 0 0 1 2-2zm1-3a1.5 1.5 0 0 1 3 0v1H7V7zm3.5-1a1.5 1.5 0 0 1 3 0v2h-3V6zm3.5 1a1.5 1.5 0 0 1 3 0v1h-3V7z"/></svg>`,
+      paper: `<svg viewBox="0 0 24 24"><path d="M8.5 3A1.5 1.5 0 0 1 10 4.5V11h1V3.5a1.5 1.5 0 0 1 3 0V11h1V4.5a1.5 1.5 0 0 1 3 0V12h1V7.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7v-4.5a1.5 1.5 0 0 1 3 0V12h1V4.5A1.5 1.5 0 0 1 8.5 3z"/></svg>`,
+      scissors: `<svg class="scissors-icon" viewBox="0 0 24 24"><path d="M4.2 10.6c-.8.4-1.2 1.3-.9 2.2.3.8 1.2 1.3 2 1l5.2-1.7-3.6 5.8c-.5.8-.2 1.8.6 2.3.8.5 1.8.2 2.3-.6l4.9-7.8 7.1-2.3c.9-.3 1.3-1.2 1-2-.3-.9-1.2-1.3-2-1l-7.7 2.5-7.9-2.8c-.8-.3-1.8.1-2.1 1-.3.8.1 1.7 1 2l5.6 2-3.3 1.6z"/></svg>`
     };
 
     const choices = ["rock", "paper", "scissors"];
@@ -307,57 +319,4 @@
       return "draw";
     }
 
-    document.querySelectorAll(".options button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (isPlaying) return;
-        isPlaying = true;
-
-        const playerChoice = btn.dataset.choice;
-        const cpuChoice = choices[Math.floor(Math.random() * choices.length)];
-
-        selectArea.classList.add("hide");
-        handsWrap.classList.add("show");
-        resultTextEl.textContent = "...";
-        playAgainBtn.classList.remove("show");
-
-        playerHandEl.innerHTML = icons.rock;
-        computerHandEl.innerHTML = icons.rock;
-        playerHandEl.classList.remove("shakePlayer");
-        computerHandEl.classList.remove("shakeComputer");
-        void playerHandEl.offsetWidth;
-        playerHandEl.classList.add("shakePlayer");
-        computerHandEl.classList.add("shakeComputer");
-        playTone(320, 0.14, "triangle");
-
-        setTimeout(() => {
-          playerHandEl.innerHTML = icons[playerChoice];
-          computerHandEl.innerHTML = icons[cpuChoice];
-          const outcome = getWinner(playerChoice, cpuChoice);
-
-          if (outcome === "win") {
-            playerScore++;
-            playerScoreEl.textContent = playerScore;
-            resultTextEl.textContent = "You Win!";
-            playTone(620, 0.18, "sine");
-          } else if (outcome === "lose") {
-            computerScore++;
-            computerScoreEl.textContent = computerScore;
-            resultTextEl.textContent = "You Lose!";
-            playTone(210, 0.22, "sawtooth");
-          } else {
-            resultTextEl.textContent = "Draw!";
-            playTone(400, 0.14, "square");
-          }
-
-          playAgainBtn.classList.add("show");
-          isPlaying = false;
-        }, 820);
-      });
-    });
-
-    playAgainBtn.addEventListener("click", () => {
-      handsWrap.classList.remove("show");
-      resultTextEl.textContent = "";
-      playAgainBtn.classList.remove("show");
-      selectArea.classList.
-        
+    document.querySelectorAll
