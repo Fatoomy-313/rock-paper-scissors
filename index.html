@@ -53,7 +53,7 @@
       display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
     .options button:hover { background: #fff; color: #1d1f24; }
-    .options button svg { width: 42px; height: 38px; fill: currentColor; }
+    .options button svg { width: 44px; height: 40px; fill: currentColor; }
     .result-box { display: none; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
     .result-box.show { display: flex; }
     .result-text { font-size: 26px; font-weight: 700; }
@@ -66,9 +66,9 @@
   document.head.appendChild(style);
 
   const svgIcons = {
-    rock: `<svg viewBox="0 0 120 100"><path d="M22 62c-6-10-2-25 8-32 6-4 13-3 17 2 4-8 14-12 23-9 7 2 11 8 12 15 8-1 16 4 18 12 3 11-4 23-16 26H38c-7 0-13-6-16-14z"/></svg>`,
-    paper: `<svg viewBox="0 0 120 100"><path d="M28 58V28a6 6 0 0 1 12 0v20h4V20a6 6 0 0 1 12 0v28h4V24a6 6 0 0 1 12 0v26h4V34a6 6 0 0 1 12 0v28c0 16-12 26-28 26H48c-12 0-20-12-20-30z"/></svg>`,
-    scissors: `<svg viewBox="0 0 120 100"><path d="M24 56c-4-7 0-16 8-19l34-11a6 6 0 1 1 4 11l-22 7 26 4a6 6 0 0 1-2 12l-28-4 14 14a6 6 0 0 1-8 8L32 58c-3-1-6-1-8 0z"/></svg>`
+    rock: `<svg viewBox="0 0 64 64"><path d="M18 42c-5 0-9-4-9-9 0-4.2 2.9-7.8 6.8-8.7C17.2 18.6 22.1 15 28 15c5.4 0 10 3.1 12.2 7.6 1.2-.4 2.5-.6 3.8-.6 6.1 0 11 4.9 11 11 0 5-3.3 9.2-7.9 10.5-.9.3-1.9.5-2.9.5H18z"/></svg>`,
+    paper: `<svg viewBox="0 0 64 64"><path d="M21 12a2.5 2.5 0 0 1 5 0v17h2V9a2.5 2.5 0 0 1 5 0v20h2V11a2.5 2.5 0 0 1 5 0v18h2V16a2.5 2.5 0 0 1 5 0v19c0 8.8-6.7 15-15.5 15H29c-7.7 0-13-5.8-13-13.5V23a2.5 2.5 0 0 1 5 0v9z"/></svg>`,
+    scissors: `<svg viewBox="0 0 64 64"><path d="M13 28c0-2.8 2.2-5 5-5h11l19.5-8.5a3.2 3.2 0 1 1 2.6 5.8L35 26.5 50 32a3.2 3.2 0 1 1-2.2 6L33.5 32.5H23v9.5a3.2 3.2 0 1 1-6.4 0V32.5H18c-2.8 0-5-2.2-5-4.5z"/></svg>`
   };
 
   document.body.innerHTML = `
