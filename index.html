@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ترميز الأحرف لدعم النصوص والإيموجي بشكل صحيح -->
   <meta charset="UTF-8" />
-  <!-- ضبط التجاوب على مختلف الشاشات -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rock Paper Scissors</title>
-
-  <!-- خط Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -17,9 +13,6 @@
     (() => {
       document.body.innerHTML = "";
 
-      // =====================================================================
-      // 1) تنسيقات CSS الخاصة بالواجهة وحركات الاهتزاز
-      // =====================================================================
       const style = document.createElement("style");
       style.textContent = `
         * { box-sizing: border-box; font-family: "Poppins", system-ui, sans-serif; }
@@ -36,7 +29,6 @@
           user-select: none;
         }
 
-        /* الشريط العلوي */
         .top-bar {
           width: 100%;
           max-width: 760px;
@@ -48,7 +40,6 @@
         }
         .vs { font-size: 16px; opacity: 0.7; }
 
-        /* المساحة الوسطى */
         .stage {
           width: 100%;
           max-width: 760px;
@@ -60,7 +51,6 @@
           gap: 18px;
         }
 
-        /* منطقة الأيدي وقت المواجهة */
         .hands-wrap {
           width: 100%;
           display: none;
@@ -76,22 +66,18 @@
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 110px;
-          line-height: 1;
-          filter: drop-shadow(0 0 18px rgba(255, 200, 160, 0.25));
         }
 
-        /* توجيه الأيدي للداخل وقت المواجهة */
-        .hand.player .emoji-icon {
-          display: inline-block;
-          transform: scaleX(1);
-        }
-        .hand.computer .emoji-icon {
-          display: inline-block;
-          transform: scaleX(-1);
+        .hand svg {
+          width: 155px;
+          height: 140px;
+          fill: #ffffff;
+          transition: transform 0.2s ease;
         }
 
-        /* حركة الاهتزاز */
+        .hand.player svg { transform: scaleX(1); }
+        .hand.computer svg { transform: scaleX(-1); }
+
         .shakeComputer { animation: shakeComputer 0.8s linear; }
         .shakePlayer { animation: shakePlayer 0.8s linear; }
 
@@ -109,7 +95,6 @@
           75% { transform: translateY(-14px) rotate(4deg); }
         }
 
-        /* أزرار الاختيار */
         .title-select {
           font-size: 26px;
           font-weight: 600;
@@ -138,15 +123,15 @@
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 8px;
+          gap: 10px;
         }
         .options button:hover { background: #fff; color: #1d1f24; }
-        .options button .btn-emoji {
-          font-size: 38px;
-          line-height: 1;
+        .options button svg {
+          width: 48px;
+          height: 44px;
+          fill: currentColor;
         }
 
-        /* صندوق النتيجة وزر إعادة اللعب */
         .result-box {
           display: none;
           flex-direction: column;
@@ -167,7 +152,6 @@
           cursor: pointer;
         }
 
-        /* عداد النقاط */
         .points {
           margin: 2em 0 0;
           text-align: center;
@@ -177,48 +161,57 @@
       `;
       document.head.appendChild(style);
 
-      // =====================================================================
-      // 2) إيموجيات الأيدي الثلاثة
-      // =====================================================================
-      const handEmojis = {
-        rock: "✊",
-        paper: "✋",
-        scissors: "✌️"
+      // رسومات SVG مسطحة بأسلوب أول صورة
+      const svgIcons = {
+        rock: `
+          <svg viewBox="0 0 100 100">
+            <rect x="20" y="42" width="60" height="36" rx="16" />
+            <rect x="28" y="24" width="12" height="24" rx="6" />
+            <rect x="43" y="20" width="12" height="28" rx="6" />
+            <rect x="58" y="24" width="12" height="24" rx="6" />
+          </svg>
+        `,
+        paper: `
+          <svg viewBox="0 0 100 100">
+            <rect x="22" y="48" width="56" height="32" rx="15" />
+            <rect x="22" y="24" width="10" height="30" rx="5" />
+            <rect x="36" y="14" width="10" height="40" rx="5" />
+            <rect x="50" y="16" width="10" height="38" rx="5" />
+            <rect x="64" y="24" width="10" height="30" rx="5" />
+            <rect x="13" y="48" width="14" height="10" rx="5" />
+          </svg>
+        `,
+        scissors: `
+          <svg viewBox="0 0 100 100">
+            <rect x="16" y="27" width="72" height="13" rx="6.5" transform="rotate(20 52 33)" />
+            <rect x="16" y="60" width="72" height="13" rx="6.5" transform="rotate(-20 52 66)" />
+          </svg>
+        `
       };
 
-      function renderHand(choice) {
-        return `<span class="emoji-icon">${handEmojis[choice]}</span>`;
-      }
-
-      // =====================================================================
-      // 3) بناء عناصر الواجهة داخل body
-      // =====================================================================
       document.body.innerHTML = `
         <div class="top-bar"><span>Player</span><span class="vs">v/s</span><span>Computer</span></div>
         <div class="stage">
           <div class="hands-wrap" id="handsArea">
-            <div class="hand player" id="playerHand">${renderHand("rock")}</div>
-            <div class="hand computer" id="computerHand">${renderHand("rock")}</div>
+            <div class="hand player" id="playerHand">${svgIcons.rock}</div>
+            <div class="hand computer" id="computerHand">${svgIcons.rock}</div>
           </div>
           <div class="result-box" id="resultBox">
             <div class="result-text" id="resultText"></div>
             <button class="play-again" id="playAgain">Play Again</button>
           </div>
           <div id="selectArea">
-            <div class="title-select">Select your Weapon</div>
+            <div class="title-select">Choose your move</div>
             <div class="options">
-              <button data-choice="rock"><span class="btn-emoji">✊</span><span>Rock</span></button>
-              <button data-choice="paper"><span class="btn-emoji">✋</span><span>Paper</span></button>
-              <button data-choice="scissors"><span class="btn-emoji">✌️</span><span>Scissors</span></button>
+              <button data-choice="rock">${svgIcons.rock}<span>Rock</span></button>
+              <button data-choice="paper">${svgIcons.paper}<span>Paper</span></button>
+              <button data-choice="scissors">${svgIcons.scissors}<span>Scissors</span></button>
             </div>
           </div>
         </div>
         <div class="points" id="points">Won: 0 | Lost: 0 | Drawn: 0</div>
       `;
 
-      // =====================================================================
-      // 4) المؤثرات الصوتية عبر Web Audio API
-      // =====================================================================
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
       function playTone(freq, duration, type = "sine", delay = 0) {
@@ -259,86 +252,7 @@
         playTone(400, 0.12, "triangle", 0.15);
       }
 
-      // =====================================================================
-      // 5) منطق اللعبة والعداد
-      // =====================================================================
       let won = 0, lost = 0, drawn = 0, isPlaying = false;
       const choices = ["rock", "paper", "scissors"];
       const handsArea = document.getElementById("handsArea");
-      const playerHand = document.getElementById("playerHand");
-      const computerHand = document.getElementById("computerHand");
-      const selectArea = document.getElementById("selectArea");
-      const resultBox = document.getElementById("resultBox");
-      const resultText = document.getElementById("resultText");
-      const pointsEl = document.getElementById("points");
-
-      function getOutcome(p, c) {
-        if (p === c) return "draw";
-        if (
-          (p === "rock" && c === "scissors") ||
-          (p === "paper" && c === "rock") ||
-          (p === "scissors" && c === "paper")
-        ) {
-          return "win";
-        }
-        return "lose";
-      }
-
-      document.querySelectorAll(".options button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (isPlaying) return;
-          isPlaying = true;
-
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          playShakeSound();
-
-          const playerChoice = btn.dataset.choice;
-          const computerChoice = choices[Math.floor(Math.random() * choices.length)];
-
-          selectArea.style.display = "none";
-          resultBox.classList.remove("show");
-          handsArea.classList.add("show");
-          playerHand.innerHTML = renderHand("rock");
-          computerHand.innerHTML = renderHand("rock");
-
-          playerHand.classList.remove("shakePlayer");
-          computerHand.classList.remove("shakeComputer");
-          void playerHand.offsetWidth;
-          playerHand.classList.add("shakePlayer");
-          computerHand.classList.add("shakeComputer");
-
-          setTimeout(() => {
-            playerHand.innerHTML = renderHand(playerChoice);
-            computerHand.innerHTML = renderHand(computerChoice);
-            const outcome = getOutcome(playerChoice, computerChoice);
-
-            if (outcome === "win") {
-              won++;
-              resultText.textContent = "Congrats, You Won!";
-              playWinSound();
-            } else if (outcome === "lose") {
-              lost++;
-              resultText.textContent = "You Lost!";
-              playLoseSound();
-            } else {
-              drawn++;
-              resultText.textContent = "Oops! It's a Draw";
-              playDrawSound();
-            }
-
-            pointsEl.textContent = `Won: ${won} | Lost: ${lost} | Drawn: ${drawn}`;
-            resultBox.classList.add("show");
-            isPlaying = false;
-          }, 820);
-        });
-      });
-
-      document.getElementById("playAgain").addEventListener("click", () => {
-        resultBox.classList.remove("show");
-        handsArea.classList.remove("show");
-        selectArea.style.display = "block";
-      });
-    })();
-  </script>
-</body>
-</html>
+      const playerHand = document.get
