@@ -73,14 +73,19 @@
       filter: drop-shadow(0 0 18px rgba(255, 200, 160, 0.28));
     }
 
-    .hand.computer svg {
-      transform: scaleX(-1);
-    }
-
     .hand svg {
       width: 155px;
       height: 140px;
       fill: #f4c29f;
+    }
+
+    /* اليد اليسرى تتجه لليمين واليد اليمنى تتجه لليسار (للداخل باتجاه بعض) */
+    .hand.player svg {
+      transform: scaleX(-1);
+    }
+
+    .hand.computer svg {
+      transform: scaleX(1);
     }
 
     .shakePlayer {
@@ -289,25 +294,14 @@
       osc.stop(ctx.currentTime + duration);
     }
 
-    // قواعد الفوز الواضحة حسب الشروط المطلوبة
     function getWinner(player, cpu) {
-      // 1) إذا الطرفان نفس الشكل = تعادل (يشمل مقص + مقص، حجرة + حجرة، ورقة + ورقة)
-      if (player === cpu) {
-        return "draw";
-      }
-
-      // 2) مقص وورقة -> المقص يفوز
+      if (player === cpu) return "draw";
       if (player === "scissors" && cpu === "paper") return "win";
       if (player === "paper" && cpu === "scissors") return "lose";
-
-      // 3) مقص وحجرة -> الحجرة تفوز
       if (player === "scissors" && cpu === "rock") return "lose";
       if (player === "rock" && cpu === "scissors") return "win";
-
-      // 4) ورقة وحجرة -> الورقة تفوز
       if (player === "paper" && cpu === "rock") return "win";
       if (player === "rock" && cpu === "paper") return "lose";
-
       return "draw";
     }
 
