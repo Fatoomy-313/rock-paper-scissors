@@ -8,12 +8,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; font-family: "Poppins", system-ui, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, sans-serif;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
       background: #1d1f24;
-      color: #fff;
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -21,6 +25,7 @@
       padding: 28px 16px 22px;
       user-select: none;
     }
+
     .top-bar {
       width: 100%;
       max-width: 760px;
@@ -30,7 +35,12 @@
       font-size: 28px;
       font-weight: 700;
     }
-    .vs { font-size: 16px; opacity: 0.7; }
+
+    .vs {
+      font-size: 16px;
+      opacity: 0.7;
+    }
+
     .stage {
       width: 100%;
       max-width: 760px;
@@ -41,13 +51,19 @@
       justify-content: center;
       gap: 18px;
     }
+
     .hands-wrap {
       width: 100%;
-      display: flex;
+      display: none;
       justify-content: space-around;
       align-items: center;
       gap: 24px;
     }
+
+    .hands-wrap.show {
+      display: flex;
+    }
+
     .hand {
       width: 170px;
       height: 150px;
@@ -56,29 +72,66 @@
       justify-content: center;
       filter: drop-shadow(0 0 18px rgba(255, 200, 160, 0.28));
     }
-    .hand.computer svg { transform: scaleX(-1); }
-    .hand svg { width: 155px; height: 140px; fill: #f4c29f; }
-    .shakeComputer { animation: shakeComputer 0.8s linear; }
-    .shakePlayer { animation: shakePlayer 0.8s linear; }
+
+    .hand.computer svg {
+      transform: scaleX(-1);
+    }
+
+    .hand svg {
+      width: 155px;
+      height: 140px;
+      fill: #f4c29f;
+    }
+
+    .shakePlayer {
+      animation: shakePlayer 0.8s linear;
+    }
+
+    .shakeComputer {
+      animation: shakeComputer 0.8s linear;
+    }
+
     @keyframes shakePlayer {
       0%, 100% { transform: translateY(0) rotate(0deg); }
       25% { transform: translateY(-22px) rotate(-8deg); }
       50% { transform: translateY(14px) rotate(6deg); }
       75% { transform: translateY(-14px) rotate(-4deg); }
     }
+
     @keyframes shakeComputer {
       0%, 100% { transform: translateY(0) rotate(0deg); }
       25% { transform: translateY(-22px) rotate(8deg); }
       50% { transform: translateY(14px) rotate(-6deg); }
       75% { transform: translateY(-14px) rotate(4deg); }
     }
-    .title-select { font-size: 26px; font-weight: 600; margin-bottom: 10px; text-align: center; }
-    .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+
+    .select-area {
+      display: block;
+    }
+
+    .select-area.hide {
+      display: none;
+    }
+
+    .title-select {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
     .options button {
       background: none;
-      color: #fff;
+      color: #ffffff;
       font-family: "Poppins", sans-serif;
-      border: 1px solid #fff;
+      border: 1px solid #ffffff;
       padding: 1em 2em;
       border-radius: 7px;
       width: 150px;
@@ -92,11 +145,27 @@
       align-items: center;
       gap: 8px;
     }
-    .options button:hover { background: #fff; color: #1d1f24; }
-    .options button svg { width: 44px; height: 40px; fill: currentColor; }
-    .result-text { font-size: 28px; font-weight: 700; min-height: 40px; text-align: center; }
+
+    .options button:hover {
+      background: #ffffff;
+      color: #1d1f24;
+    }
+
+    .options button svg {
+      width: 44px;
+      height: 40px;
+      fill: currentColor;
+    }
+
+    .result-text {
+      font-size: 28px;
+      font-weight: 700;
+      min-height: 40px;
+      text-align: center;
+    }
+
     .play-again {
-      background: #fff;
+      background: #ffffff;
       color: #1d1f24;
       border: none;
       padding: 10px 24px;
@@ -106,7 +175,11 @@
       cursor: pointer;
       display: none;
     }
-    .play-again.show { display: inline-block; }
+
+    .play-again.show {
+      display: inline-block;
+    }
+
     .controls-bottom {
       width: 100%;
       max-width: 760px;
@@ -116,10 +189,11 @@
       font-size: 14px;
       opacity: 0.8;
     }
+
     .sound-btn {
       background: none;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.35);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 6px;
       padding: 6px 12px;
       cursor: pointer;
@@ -128,45 +202,59 @@
   </style>
 </head>
 <body>
+  <!-- عداد النقاط العلوي -->
   <div class="top-bar">
     <div>YOU: <span id="playerScore">0</span></div>
     <div class="vs">VS</div>
     <div>CPU: <span id="computerScore">0</span></div>
   </div>
 
+  <!-- منطقة اللعب الرئيسية -->
   <div class="stage">
-    <div class="hands-wrap" id="handsWrap" style="display:none;">
+    <div class="hands-wrap" id="handsWrap">
       <div class="hand player" id="playerHand"></div>
       <div class="hand computer" id="computerHand"></div>
     </div>
+
     <div class="result-text" id="resultText"></div>
     <button class="play-again" id="playAgainBtn">Play Again</button>
 
-    <div id="selectArea">
+    <div class="select-area" id="selectArea">
       <div class="title-select">Choose your move</div>
       <div class="options">
         <button data-choice="rock">
-          <svg viewBox="0 0 24 24"><path d="M18 10V6a2 2 0 0 0-4 0v4h-1V5a2 2 0 0 0-4 0v5H8V7a2 2 0 0 0-4 0v8a7 7 0 0 0 7 7h3a7 7 0 0 0 7-7v-3a2 2 0 0 0-3-2z"/></svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M18 10V6a2 2 0 0 0-4 0v4h-1V5a2 2 0 0 0-4 0v5H8V7a2 2 0 0 0-4 0v8a7 7 0 0 0 7 7h3a7 7 0 0 0 7-7v-3a2 2 0 0 0-3-2z"/>
+          </svg>
           Rock
         </button>
+
         <button data-choice="paper">
-          <svg viewBox="0 0 24 24"><path d="M19 10V6a2 2 0 0 0-4 0v4h-1V4a2 2 0 0 0-4 0v6H9V5a2 2 0 0 0-4 0v10a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-3a2 2 0 0 0-2-2z"/></svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M19 10V6a2 2 0 0 0-4 0v4h-1V4a2 2 0 0 0-4 0v6H9V5a2 2 0 0 0-4 0v10a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-3a2 2 0 0 0-2-2z"/>
+          </svg>
           Paper
         </button>
+
+        <!-- زر المقص بشكل اليد الجديد -->
         <button data-choice="scissors">
-          <svg viewBox="0 0 24 24"><path d="M4.2 10.6c-.8.4-1.2 1.3-.9 2.2.3.8 1.2 1.3 2 1l5.2-1.7-3.6 5.8c-.5.8-.2 1.8.6 2.3.8.5 1.8.2 2.3-.6l4.9-7.8 7.1-2.3c.9-.3 1.3-1.2 1-2-.3-.9-1.2-1.3-2-1l-7.7 2.5-7.9-2.8c-.8-.3-1.8.1-2.1 1-.3.8.1 1.7 1 2l5.6 2-3.3 1.6z"/></svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M4.2 10.6c-.8.4-1.2 1.3-.9 2.2.3.8 1.2 1.3 2 1l5.2-1.7-3.6 5.8c-.5.8-.2 1.8.6 2.3.8.5 1.8.2 2.3-.6l4.9-7.8 7.1-2.3c.9-.3 1.3-1.2 1-2-.3-.9-1.2-1.3-2-1l-7.7 2.5-7.9-2.8c-.8-.3-1.8.1-2.1 1-.3.8.1 1.7 1 2l5.6 2-3.3 1.6z"/>
+          </svg>
           Scissors
         </button>
       </div>
     </div>
   </div>
 
+  <!-- الشريط السفلي وتحكم الصوت -->
   <div class="controls-bottom">
     <span>First to win rounds, play as much as you want!</span>
     <button class="sound-btn" id="soundBtn">Sound: ON</button>
   </div>
 
   <script>
+    // أيقونات اليد الكبيرة أثناء الجولة والنتيجة
     const icons = {
       rock: `<svg viewBox="0 0 24 24"><path d="M18 10V6a2 2 0 0 0-4 0v4h-1V5a2 2 0 0 0-4 0v5H8V7a2 2 0 0 0-4 0v8a7 7 0 0 0 7 7h3a7 7 0 0 0 7-7v-3a2 2 0 0 0-3-2z"/></svg>`,
       paper: `<svg viewBox="0 0 24 24"><path d="M19 10V6a2 2 0 0 0-4 0v4h-1V4a2 2 0 0 0-4 0v6H9V5a2 2 0 0 0-4 0v10a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-3a2 2 0 0 0-2-2z"/></svg>`,
@@ -189,6 +277,7 @@
     const selectArea = document.getElementById("selectArea");
     const soundBtn = document.getElementById("soundBtn");
 
+    // تشغيل المؤثرات الصوتية
     function playTone(freq, duration = 0.12, type = "sine") {
       if (!soundEnabled) return;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -206,6 +295,7 @@
       osc.stop(ctx.currentTime + duration);
     }
 
+    // تحديد الفائز حسب القواعد الأصلية
     function getWinner(player, cpu) {
       if (player === cpu) return "draw";
       if (
@@ -218,15 +308,17 @@
       return "lose";
     }
 
+    // أحداث أزرار الاختيار
     document.querySelectorAll(".options button").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (isPlaying) return;
         isPlaying = true;
+
         const playerChoice = btn.dataset.choice;
         const cpuChoice = choices[Math.floor(Math.random() * choices.length)];
 
-        selectArea.style.display = "none";
-        handsWrap.style.display = "flex";
+        selectArea.classList.add("hide");
+        handsWrap.classList.add("show");
         resultTextEl.textContent = "...";
         playAgainBtn.classList.remove("show");
 
@@ -265,13 +357,15 @@
       });
     });
 
+    // زر إعادة الجولة
     playAgainBtn.addEventListener("click", () => {
-      handsWrap.style.display = "none";
+      handsWrap.classList.remove("show");
       resultTextEl.textContent = "";
       playAgainBtn.classList.remove("show");
-      selectArea.style.display = "block";
+      selectArea.classList.remove("hide");
     });
 
+    // زر تشغيل/إيقاف الصوت
     soundBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       soundBtn.textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
