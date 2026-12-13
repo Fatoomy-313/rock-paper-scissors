@@ -202,14 +202,12 @@
   </style>
 </head>
 <body>
-  <!-- عداد النقاط العلوي -->
   <div class="top-bar">
     <div>YOU: <span id="playerScore">0</span></div>
     <div class="vs">VS</div>
     <div>CPU: <span id="computerScore">0</span></div>
   </div>
 
-  <!-- منطقة اللعب الرئيسية -->
   <div class="stage">
     <div class="hands-wrap" id="handsWrap">
       <div class="hand player" id="playerHand"></div>
@@ -236,7 +234,6 @@
           Paper
         </button>
 
-        <!-- زر المقص بشكل اليد الجديد -->
         <button data-choice="scissors">
           <svg viewBox="0 0 24 24">
             <path d="M4.2 10.6c-.8.4-1.2 1.3-.9 2.2.3.8 1.2 1.3 2 1l5.2-1.7-3.6 5.8c-.5.8-.2 1.8.6 2.3.8.5 1.8.2 2.3-.6l4.9-7.8 7.1-2.3c.9-.3 1.3-1.2 1-2-.3-.9-1.2-1.3-2-1l-7.7 2.5-7.9-2.8c-.8-.3-1.8.1-2.1 1-.3.8.1 1.7 1 2l5.6 2-3.3 1.6z"/>
@@ -247,14 +244,12 @@
     </div>
   </div>
 
-  <!-- الشريط السفلي وتحكم الصوت -->
   <div class="controls-bottom">
     <span>First to win rounds, play as much as you want!</span>
     <button class="sound-btn" id="soundBtn">Sound: ON</button>
   </div>
 
   <script>
-    // أيقونات اليد الكبيرة أثناء الجولة والنتيجة
     const icons = {
       rock: `<svg viewBox="0 0 24 24"><path d="M18 10V6a2 2 0 0 0-4 0v4h-1V5a2 2 0 0 0-4 0v5H8V7a2 2 0 0 0-4 0v8a7 7 0 0 0 7 7h3a7 7 0 0 0 7-7v-3a2 2 0 0 0-3-2z"/></svg>`,
       paper: `<svg viewBox="0 0 24 24"><path d="M19 10V6a2 2 0 0 0-4 0v4h-1V4a2 2 0 0 0-4 0v6H9V5a2 2 0 0 0-4 0v10a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-3a2 2 0 0 0-2-2z"/></svg>`,
@@ -277,7 +272,6 @@
     const selectArea = document.getElementById("selectArea");
     const soundBtn = document.getElementById("soundBtn");
 
-    // تشغيل المؤثرات الصوتية
     function playTone(freq, duration = 0.12, type = "sine") {
       if (!soundEnabled) return;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -295,20 +289,28 @@
       osc.stop(ctx.currentTime + duration);
     }
 
-    // تحديد الفائز حسب القواعد الأصلية
+    // قواعد الفوز الواضحة حسب الشروط المطلوبة
     function getWinner(player, cpu) {
-      if (player === cpu) return "draw";
-      if (
-        (player === "rock" && cpu === "scissors") ||
-        (player === "paper" && cpu === "rock") ||
-        (player === "scissors" && cpu === "paper")
-      ) {
-        return "win";
+      // 1) إذا الطرفان نفس الشكل = تعادل (يشمل مقص + مقص، حجرة + حجرة، ورقة + ورقة)
+      if (player === cpu) {
+        return "draw";
       }
-      return "lose";
+
+      // 2) مقص وورقة -> المقص يفوز
+      if (player === "scissors" && cpu === "paper") return "win";
+      if (player === "paper" && cpu === "scissors") return "lose";
+
+      // 3) مقص وحجرة -> الحجرة تفوز
+      if (player === "scissors" && cpu === "rock") return "lose";
+      if (player === "rock" && cpu === "scissors") return "win";
+
+      // 4) ورقة وحجرة -> الورقة تفوز
+      if (player === "paper" && cpu === "rock") return "win";
+      if (player === "rock" && cpu === "paper") return "lose";
+
+      return "draw";
     }
 
-    // أحداث أزرار الاختيار
     document.querySelectorAll(".options button").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (isPlaying) return;
@@ -357,7 +359,6 @@
       });
     });
 
-    // زر إعادة الجولة
     playAgainBtn.addEventListener("click", () => {
       handsWrap.classList.remove("show");
       resultTextEl.textContent = "";
@@ -365,7 +366,6 @@
       selectArea.classList.remove("hide");
     });
 
-    // زر تشغيل/إيقاف الصوت
     soundBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       soundBtn.textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
